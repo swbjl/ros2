@@ -1,0 +1,63 @@
+li126@lkx:~/ros/embodied_fleet_ab_ws$ ros2 launch embodied_fleet_ab fleet_ab_all.launch.py
+[INFO] [launch]: All log files can be found below /home/li126/.ros/log/2026-12-28-12-03-50-852891-lkx-17733
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fleet_world-1]: process started with pid [17738]
+[INFO] [fleet_manager-2]: process started with pid [17740]
+[INFO] [robot_agent-3]: process started with pid [17742]
+[INFO] [robot_agent-4]: process started with pid [17744]
+[INFO] [robot_agent-5]: process started with pid [17746]
+[INFO] [robot_agent-6]: process started with pid [17749]
+[INFO] [robot_agent-7]: process started with pid [17751]
+[robot_agent-5] [INFO] [1798430634.817170994] [robot_agent_3]: robot_agent R3 ready
+[robot_agent-3] [INFO] [1798430635.409715433] [robot_agent_1]: robot_agent R1 ready
+[robot_agent-4] [INFO] [1798430635.941873760] [robot_agent_2]: robot_agent R2 ready
+[robot_agent-7] [INFO] [1798430636.339372549] [robot_agent_5]: robot_agent R5 ready
+[fleet_manager-2] [INFO] [1798430636.676867805] [fleet_manager]: fleet_manager ready
+[fleet_world-1] [INFO] [1798430636.837133114] [fleet_world]: fleet_world ready: 5 robots, 4 stations
+[robot_agent-6] [INFO] [1798430636.955094481] [robot_agent_4]: robot_agent R4 ready
+[fleet_manager-2] [INFO] [1798430655.338296037] [fleet_manager]: Manager reserve A for R1, pending=[5]
+[fleet_manager-2] [INFO] [1798430655.338648029] [fleet_manager]: Manager reserve B for R2, pending=[]
+[fleet_manager-2] [INFO] [1798430655.338877180] [fleet_manager]: Manager reserve C for R3, pending=[]
+[robot_agent-3] [INFO] [1798430655.338805083] [robot_agent_1]: R1 forward -> A
+[robot_agent-4] [INFO] [1798430655.339090548] [robot_agent_2]: R2 forward -> B
+[fleet_manager-2] [INFO] [1798430655.339097982] [fleet_manager]: Manager reserve D for R4, pending=[]
+[fleet_manager-2] [INFO] [1798430655.339294463] [fleet_manager]: manager parsed 5 tasks, published 5 in 0.55s
+[fleet_world-1] [INFO] [1798430655.339403898] [fleet_world]: assign R1 -> A
+[fleet_world-1] [INFO] [1798430655.339919482] [fleet_world]: assign R2 -> B
+[robot_agent-5] [INFO] [1798430655.340041206] [robot_agent_3]: R3 forward -> C
+[fleet_world-1] [INFO] [1798430655.340291042] [fleet_world]: assign R3 -> C
+[robot_agent-6] [INFO] [1798430655.340590711] [robot_agent_4]: R4 forward -> D
+[fleet_world-1] [INFO] [1798430655.340656260] [fleet_world]: assign R4 -> D
+[fleet_world-1] [INFO] [1798430655.428831351] [fleet_world]: [ 18.5s] R1 -> A
+[fleet_world-1] [INFO] [1798430655.429170212] [fleet_world]: [ 18.5s] R2 -> B
+[fleet_world-1] [INFO] [1798430655.429388127] [fleet_world]: [ 18.5s] R3 -> C
+[fleet_world-1] [INFO] [1798430655.429597409] [fleet_world]: [ 18.5s] R4 -> D
+[fleet_world-1] [INFO] [1798430661.429327726] [fleet_world]: [ 24.6s] R3 arrived C, queue=[3]
+[fleet_world-1] [INFO] [1798430661.429861077] [fleet_world]: [ 24.6s] R3 start service at C, wait=0.00s
+[fleet_world-1] [INFO] [1798430664.429156983] [fleet_world]: [ 27.6s] R3 done at C
+[fleet_manager-2] [INFO] [1798430664.430115122] [fleet_manager]: B release C from R3
+[fleet_world-1] [INFO] [1798430665.429449079] [fleet_world]: [ 28.6s] R1 arrived A, queue=[1]
+[fleet_world-1] [INFO] [1798430665.430014349] [fleet_world]: [ 28.6s] R4 arrived D, queue=[4]
+[fleet_world-1] [INFO] [1798430665.430461412] [fleet_world]: [ 28.6s] R1 start service at A, wait=0.00s
+[fleet_world-1] [INFO] [1798430665.430832317] [fleet_world]: [ 28.6s] R4 start service at D, wait=0.00s
+[fleet_world-1] [INFO] [1798430668.229171068] [fleet_world]: [ 31.4s] R2 arrived B, queue=[2]
+[fleet_world-1] [INFO] [1798430668.229870974] [fleet_world]: [ 31.4s] R2 start service at B, wait=0.00s
+[fleet_world-1] [INFO] [1798430668.429245253] [fleet_world]: [ 31.6s] R1 done at A
+[fleet_world-1] [INFO] [1798430668.429864335] [fleet_world]: [ 31.6s] R4 done at D
+[fleet_manager-2] [INFO] [1798430668.431081980] [fleet_manager]: B release A from R1
+[fleet_manager-2] [INFO] [1798430668.431519975] [fleet_manager]: Manager reserve A for R5, pending=[]
+[fleet_manager-2] [INFO] [1798430668.431726019] [fleet_manager]: B release D from R4
+[robot_agent-7] [INFO] [1798430668.431964915] [robot_agent_5]: R5 forward -> A
+[fleet_world-1] [INFO] [1798430668.432349816] [fleet_world]: assign R5 -> A
+[fleet_world-1] [INFO] [1798430668.528628231] [fleet_world]: [ 31.6s] R5 -> A
+[fleet_world-1] [INFO] [1798430671.229412525] [fleet_world]: [ 34.4s] R2 done at B
+[fleet_manager-2] [INFO] [1798430671.231176961] [fleet_manager]: B release B from R2
+[fleet_world-1] [INFO] [1798430681.330613231] [fleet_world]: [ 44.5s] R5 arrived A, queue=[5]
+[fleet_world-1] [INFO] [1798430681.331768764] [fleet_world]: [ 44.5s] R5 start service at A, wait=0.00s
+[fleet_world-1] [INFO] [1798430684.331541232] [fleet_world]: [ 47.5s] R5 done at A
+[fleet_manager-2] [INFO] [1798430684.334426659] [fleet_manager]: B release A from R5
+[fleet_manager-2] [INFO] [1798430684.335419670] [fleet_manager]: B run complete
+
+
+
+总耗时：47.5s
