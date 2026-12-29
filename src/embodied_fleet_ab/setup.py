@@ -29,6 +29,7 @@ setup(
             'fleet_world = embodied_fleet_ab.fleet_world:main',
             'fleet_manager = embodied_fleet_ab.fleet_manager:main',
             'robot_agent = embodied_fleet_ab.robot_agent:main',
+            'fleet_view = embodied_fleet_ab.fleet_view:main',
         ],
     },
 )
