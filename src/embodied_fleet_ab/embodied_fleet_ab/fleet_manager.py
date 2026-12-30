@@ -4,12 +4,28 @@ from .llm import DeepSeekClient, extract_json
 from std_msgs.msg import String
 import json
 import time
+from rclpy.qos import QoSProfile, DurabilityPolicy
 
 class FleetManager(Node):
   def __init__(self):
     super().__init__('fleet_manager')
     self.declare_parameter('model', 'deepseek-chat')
     self.declare_parameter('station_ids', ['A', 'B', 'C', 'D'])
+
+    self.declare_parameter('required_robots', 5)
+    self.required_robots = int(
+        self.get_parameter('required_robots').value)
+    
+    self.ready_pub = self.create_publisher(
+    String,
+    '/fleet/ready',
+    QoSProfile(
+        depth=10,
+        durability=DurabilityPolicy.TRANSIENT_LOCAL,
+    ),
+    )
+    self.manager_ready_announced = False
+    self.create_timer(0.2, self.check_task_subscribers)
 
     self.station_ids = list(
         self.get_parameter('station_ids').value)
@@ -34,6 +50,16 @@ class FleetManager(Node):
 
     self.get_logger().info('fleet_manager ready')
 
+  def check_task_subscribers(self):
+      if self.manager_ready_announced:
+          return
+      count = self.task_pub.get_subscription_count()
+      if count >= self.required_robots:
+          self.ready_pub.publish(String(data='manager'))
+          self.manager_ready_announced = True
+          self.get_logger().info(
+              f'fleet_manager ready: {count} robot_task subscribers')
+          
   def on_broadcast(self, msg):
     if self.running:
       self.get_logger().warning(

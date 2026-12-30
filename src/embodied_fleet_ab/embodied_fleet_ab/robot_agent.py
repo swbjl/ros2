@@ -2,7 +2,7 @@ import rclpy
 from rclpy.node import Node
 import json
 from std_msgs.msg import String
-
+from rclpy.qos import QoSProfile, DurabilityPolicy
 class RobotAgent(Node):
   def __init__(self):
     super().__init__('robot_agent')
@@ -12,10 +12,20 @@ class RobotAgent(Node):
     self.station_ids = list(
         self.get_parameter('station_ids').value)
 
+    self.ready_pub = self.create_publisher(
+        String,
+        '/fleet/ready',
+        QoSProfile(
+            depth=10,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL,
+        ),
+      )
     self.assign_pub = self.create_publisher(
         String, '/fleet/assign', 10)
     self.create_subscription(
         String, '/fleet/robot_task', self.on_robot_task, 10)
+    
+    self.ready_pub.publish(String(data=f'robot:{self.robot_id}'))
 
     self.get_logger().info(f'robot_agent R{self.robot_id} ready')
     

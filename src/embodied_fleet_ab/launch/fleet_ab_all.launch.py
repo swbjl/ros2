@@ -4,6 +4,17 @@ from launch_ros.actions import Node
 def generate_launch_description():
   nodes = [
         Node(
+        package='embodied_fleet_ab',
+        executable='fleet_commander',
+        name='fleet_commander',
+        output='screen',
+        parameters=[{
+            'required_robots': 5,
+            'require_manager': True,
+            'expected_broadcast_subscribers': 1,
+        }],
+    ),
+        Node(
             package='embodied_fleet_ab',
             executable='fleet_world',
             name='fleet_world',

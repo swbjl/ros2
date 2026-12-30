@@ -1,54 +1,58 @@
-li126@lkx:~/ros/embodied_fleet_ab_ws$ source ~/ros/embodied_fleet_ws/install/setup.bash
+li126@lkx:~/ros/embodied_fleet_ab_ws$ source /opt/ros/humble/setup.bash
+source ~/ros/embodied_fleet_ws/install/setup.bash
 ros2 launch embodied_fleet fleet_a_all.launch.py
-[INFO] [launch]: All log files can be found below /home/li126/.ros/log/2026-12-28-12-08-33-011812-lkx-19141
+[INFO] [launch]: All log files can be found below /home/li126/.ros/log/2026-12-30-15-06-57-484725-lkx-45180
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [fleet_world-1]: process started with pid [19143]
-[INFO] [robot_agent-2]: process started with pid [19145]
-[INFO] [robot_agent-3]: process started with pid [19147]
-[INFO] [robot_agent-4]: process started with pid [19149]
-[INFO] [robot_agent-5]: process started with pid [19151]
-[INFO] [robot_agent-6]: process started with pid [19154]
-[robot_agent-3] [INFO] [1798430916.148607996] [robot_agent_2]: robot_agent R2 ready
-[robot_agent-4] [INFO] [1798430916.793486547] [robot_agent_3]: robot_agent R3 ready
-[robot_agent-5] [INFO] [1798430917.169227392] [robot_agent_4]: robot_agent R4 ready
-[robot_agent-2] [INFO] [1798430917.465324095] [robot_agent_1]: robot_agent R1 ready
-[robot_agent-6] [INFO] [1798430917.667006487] [robot_agent_5]: robot_agent R5 ready
-[fleet_world-1] [INFO] [1798430917.780666377] [fleet_world]: fleet_world ready: 5 robots, 4 stations
-[robot_agent-6] [INFO] [1798430921.945317536] [robot_agent_5]: R5 got broadcast, len=59
-[robot_agent-2] [INFO] [1798430921.945321982] [robot_agent_1]: R1 got broadcast, len=59
-[robot_agent-5] [INFO] [1798430921.945453611] [robot_agent_4]: R4 got broadcast, len=59
-[robot_agent-3] [INFO] [1798430922.027865115] [robot_agent_2]: R2 got broadcast, len=59
-[robot_agent-4] [INFO] [1798430922.027911250] [robot_agent_3]: R3 got broadcast, len=59
-[robot_agent-6] [INFO] [1798430922.294010184] [robot_agent_5]: parsed in 0.35s: {"robot_id": 5, "station": "A"}
-[fleet_world-1] [INFO] [1798430922.294219955] [fleet_world]: assign R5 -> A
-[fleet_world-1] [INFO] [1798430922.368151603] [fleet_world]: [  4.5s] R5 -> A
-[robot_agent-4] [INFO] [1798430922.398865061] [robot_agent_3]: parsed in 0.37s: {"robot_id": 3, "station": "C"}
-[fleet_world-1] [INFO] [1798430922.399032281] [fleet_world]: assign R3 -> C
-[fleet_world-1] [INFO] [1798430922.467988471] [fleet_world]: [  4.6s] R3 -> C
-[robot_agent-3] [INFO] [1798430922.484058329] [robot_agent_2]: parsed in 0.46s: {"robot_id": 2, "station": "B"}
-[fleet_world-1] [INFO] [1798430922.484246366] [fleet_world]: assign R2 -> B
-[robot_agent-5] [INFO] [1798430922.509767749] [robot_agent_4]: parsed in 0.56s: {"robot_id": 4, "station": "D"}
-[fleet_world-1] [INFO] [1798430922.509973448] [fleet_world]: assign R4 -> D
-[fleet_world-1] [INFO] [1798430922.568202495] [fleet_world]: [  4.7s] R2 -> B
-[fleet_world-1] [INFO] [1798430922.568640343] [fleet_world]: [  4.7s] R4 -> D
-[robot_agent-2] [INFO] [1798430922.571750308] [robot_agent_1]: parsed in 0.63s: {"robot_id": 1, "station": "A"}
-[fleet_world-1] [INFO] [1798430922.572086720] [fleet_world]: assign R1 -> A
-[fleet_world-1] [INFO] [1798430922.669251320] [fleet_world]: [  4.8s] R1 -> A
-[fleet_world-1] [INFO] [1798430928.470294372] [fleet_world]: [ 10.7s] R3 arrived C, queue=[3]
-[fleet_world-1] [INFO] [1798430928.471457201] [fleet_world]: [ 10.7s] R3 start service at C, wait=0.00s
-[fleet_world-1] [INFO] [1798430931.470170178] [fleet_world]: [ 13.7s] R3 done at C
-[fleet_world-1] [INFO] [1798430932.571176000] [fleet_world]: [ 14.8s] R4 arrived D, queue=[4]
-[fleet_world-1] [INFO] [1798430932.572091369] [fleet_world]: [ 14.8s] R4 start service at D, wait=0.00s
-[fleet_world-1] [INFO] [1798430932.671372496] [fleet_world]: [ 14.9s] R1 arrived A, queue=[1]
-[fleet_world-1] [INFO] [1798430932.672455697] [fleet_world]: [ 14.9s] R1 start service at A, wait=0.00s
-[fleet_world-1] [INFO] [1798430935.169638632] [fleet_world]: [ 17.4s] R5 arrived A, queue=[5]
-[fleet_world-1] [INFO] [1798430935.368304133] [fleet_world]: [ 17.6s] R2 arrived B, queue=[2]
-[fleet_world-1] [INFO] [1798430935.368606458] [fleet_world]: [ 17.6s] R2 start service at B, wait=0.00s
-[fleet_world-1] [INFO] [1798430935.570023649] [fleet_world]: [ 17.8s] R4 done at D
-[fleet_world-1] [INFO] [1798430935.670109058] [fleet_world]: [ 17.9s] R1 done at A
-[fleet_world-1] [INFO] [1798430935.671336592] [fleet_world]: [ 17.9s] R5 start service at A, wait=0.50s
-[fleet_world-1] [INFO] [1798430938.370353513] [fleet_world]: [ 20.6s] R2 done at B
-[fleet_world-1] [INFO] [1798430938.669731054] [fleet_world]: [ 20.9s] R5 done at A
+[INFO] [fleet_commander-1]: process started with pid [45196]
+[INFO] [fleet_world-2]: process started with pid [45198]
+[INFO] [robot_agent-3]: process started with pid [45200]
+[INFO] [robot_agent-4]: process started with pid [45202]
+[INFO] [robot_agent-5]: process started with pid [45204]
+[INFO] [robot_agent-6]: process started with pid [45206]
+[INFO] [robot_agent-7]: process started with pid [45208]
+[robot_agent-7] [INFO] [1798614421.519840470] [robot_agent_5]: robot_agent R5 ready
+[robot_agent-3] [INFO] [1798614422.039086206] [robot_agent_1]: robot_agent R1 ready
+[robot_agent-6] [INFO] [1798614422.778741216] [robot_agent_4]: robot_agent R4 ready
+[robot_agent-4] [INFO] [1798614423.114063983] [robot_agent_2]: robot_agent R2 ready
+[fleet_commander-1] [INFO] [1798614423.667440424] [fleet_commander]: ready robots: []; manager_ready=False; broadcast_subs=4/5
+[robot_agent-5] [INFO] [1798614423.712148599] [robot_agent_3]: robot_agent R3 ready
+[fleet_world-2] [INFO] [1798614423.855452823] [fleet_world]: fleet_world ready: 5 robots, 4 stations
+[fleet_commander-1] [INFO] [1798614423.859968120] [fleet_commander]: ALL READY: send command to /fleet/command
+[robot_agent-7] [INFO] [1798614425.383100209] [robot_agent_5]: R5 got broadcast, len=59
+[robot_agent-3] [INFO] [1798614425.383121286] [robot_agent_1]: R1 got broadcast, len=59
+[robot_agent-6] [INFO] [1798614425.383124147] [robot_agent_4]: R4 got broadcast, len=59
+[robot_agent-4] [INFO] [1798614425.383194309] [robot_agent_2]: R2 got broadcast, len=59
+[robot_agent-5] [INFO] [1798614425.385260320] [robot_agent_3]: R3 got broadcast, len=59
+[robot_agent-6] [INFO] [1798614425.862364225] [robot_agent_4]: parsed in 0.48s: {"robot_id": 4, "station": "D"}
+[fleet_world-2] [INFO] [1798614425.862700610] [fleet_world]: assign R4 -> D
+[robot_agent-7] [INFO] [1798614425.874287286] [robot_agent_5]: parsed in 0.49s: {"robot_id": 5, "station": "A"}
+[fleet_world-2] [INFO] [1798614425.874601511] [fleet_world]: assign R5 -> A
+[robot_agent-5] [INFO] [1798614425.881421060] [robot_agent_3]: parsed in 0.50s: {"robot_id": 3, "station": "C"}
+[fleet_world-2] [INFO] [1798614425.881768215] [fleet_world]: assign R3 -> C
+[robot_agent-3] [INFO] [1798614425.901764971] [robot_agent_1]: parsed in 0.52s: {"robot_id": 1, "station": "A"}
+[fleet_world-2] [INFO] [1798614425.901986240] [fleet_world]: assign R1 -> A
+[robot_agent-4] [INFO] [1798614425.910743261] [robot_agent_2]: parsed in 0.53s: {"robot_id": 2, "station": "B"}
+[fleet_world-2] [INFO] [1798614425.911037828] [fleet_world]: assign R2 -> B
+[fleet_world-2] [INFO] [1798614425.946579187] [fleet_world]: [  2.0s] R4 -> D
+[fleet_world-2] [INFO] [1798614425.946851713] [fleet_world]: [  2.0s] R5 -> A
+[fleet_world-2] [INFO] [1798614425.947025249] [fleet_world]: [  2.0s] R3 -> C
+[fleet_world-2] [INFO] [1798614425.947189370] [fleet_world]: [  2.0s] R1 -> A
+[fleet_world-2] [INFO] [1798614425.947397337] [fleet_world]: [  2.0s] R2 -> B
+[fleet_world-2] [INFO] [1798614431.948262130] [fleet_world]: [  8.1s] R3 arrived C, queue=[3]
+[fleet_world-2] [INFO] [1798614431.949164753] [fleet_world]: [  8.1s] R3 start service at C, wait=0.00s
+[fleet_world-2] [INFO] [1798614434.947509968] [fleet_world]: [ 11.1s] R3 done at C
+[fleet_world-2] [INFO] [1798614435.947422483] [fleet_world]: [ 12.1s] R1 arrived A, queue=[1]
+[fleet_world-2] [INFO] [1798614435.948189648] [fleet_world]: [ 12.1s] R4 arrived D, queue=[4]
+[fleet_world-2] [INFO] [1798614435.948760903] [fleet_world]: [ 12.1s] R1 start service at A, wait=0.00s
+[fleet_world-2] [INFO] [1798614435.949271541] [fleet_world]: [ 12.1s] R4 start service at D, wait=0.00s
+[fleet_world-2] [INFO] [1798614438.748252181] [fleet_world]: [ 14.9s] R2 arrived B, queue=[2]
+[fleet_world-2] [INFO] [1798614438.749156080] [fleet_world]: [ 14.9s] R5 arrived A, queue=[5]
+[fleet_world-2] [INFO] [1798614438.749761669] [fleet_world]: [ 14.9s] R2 start service at B, wait=0.00s
+[fleet_world-2] [INFO] [1798614438.948053672] [fleet_world]: [ 15.1s] R1 done at A
+[fleet_world-2] [INFO] [1798614438.949110297] [fleet_world]: [ 15.1s] R5 start service at A, wait=0.20s
+[fleet_world-2] [INFO] [1798614438.949679811] [fleet_world]: [ 15.1s] R4 done at D
+[fleet_world-2] [INFO] [1798614441.747150925] [fleet_world]: [ 17.9s] R2 done at B
+[fleet_world-2] [INFO] [1798614441.948337859] [fleet_world]: [ 18.1s] R5 done at A
 
 
 
